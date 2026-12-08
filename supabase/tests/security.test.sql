@@ -233,6 +233,13 @@ set role authenticated;
 select tests.throws(format($$insert into public.wishlist_items (wishlist_id, user_id, title) values (%L, auth.uid(), 'spoof')$$, :'bob_wishlist'),
   'row-level security', 'user_id spoofing into another wishlist is blocked');
 reset role;
+select tests.claims('a0000000-0000-4000-8000-000000000005');
+set role authenticated;
+select tests.throws($$update public.wishlist_items set image_path = 'a0000000-0000-4000-8000-000000000004/stolen.png' where title = 'Fountain pen'$$,
+  'own wishlist folder', 'wishlist images must live in the owner''s own storage folder');
+update public.wishlist_items set image_path = 'a0000000-0000-4000-8000-000000000005/pen.png' where title = 'Fountain pen';
+select tests.ok((select count(*) = 1 from public.wishlist_items where image_path like 'a0000000-0000-4000-8000-000000000005/%'), 'own-folder image path accepted');
+reset role;
 
 select tests.claims('a0000000-0000-4000-8000-000000000003');
 set role authenticated;

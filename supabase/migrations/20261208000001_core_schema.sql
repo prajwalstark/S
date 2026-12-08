@@ -236,10 +236,14 @@ begin
   if new.user_id is null then
     raise exception 'Wishlist not found' using errcode = 'foreign_key_violation';
   end if;
+  -- Images may only come from the owner's own storage folder.
+  if new.image_path is not null and split_part(new.image_path, '/', 1) <> new.user_id::text then
+    raise exception 'Images must be uploaded to your own wishlist folder.' using errcode = 'insufficient_privilege';
+  end if;
   return new;
 end;
 $$;
-create trigger wishlist_items_set_owner before insert or update of wishlist_id on public.wishlist_items
+create trigger wishlist_items_set_owner before insert or update of wishlist_id, image_path on public.wishlist_items
   for each row execute function public.wishlist_items_owner();
 
 -- ─── Invitations ────────────────────────────────────────────────────────────

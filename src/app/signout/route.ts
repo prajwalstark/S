@@ -16,5 +16,12 @@ async function signOut(request: NextRequest) {
 }
 
 export const POST = signOut;
-/** GET is only used for forced sign-outs (e.g. a deactivated account). */
-export const GET = signOut;
+
+/**
+ * GET is only honoured for forced sign-outs (a deactivated account), so a
+ * stray link or image can't sign people out.
+ */
+export async function GET(request: NextRequest) {
+  if (request.nextUrl.searchParams.get("reason") === "deactivated") return signOut(request);
+  return NextResponse.redirect(new URL("/", request.nextUrl.origin), { status: 303 });
+}

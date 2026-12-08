@@ -9,16 +9,11 @@ import { fail, ok, parse, safeNext, type ActionResult } from "@/server/actions";
 import { audit } from "@/server/audit";
 import { isServiceRoleConfigured, serverEnv } from "@/server/env";
 import { checkRateLimit, recordAttempt, retryMessage } from "@/server/rate-limit";
+import { emailForUsername } from "@/server/identity";
 import { getRequestMeta } from "@/server/request";
 
 const GENERIC_SIGNIN_ERROR = "That sign-in didn't work. Check your details and try again.";
 
-/** Looks up the Auth email behind a username (guest accounts sign in by username). */
-async function emailForUsername(username: string) {
-  if (!isServiceRoleConfigured()) return null;
-  const { data } = await getSupabaseAdmin().from("profiles").select("email").eq("username", username.toLowerCase()).maybeSingle<{ email: string | null }>();
-  return data?.email ?? null;
-}
 
 export async function signInAction(input: SignInInput): Promise<ActionResult> {
   const parsed = parse(signInSchema, input);
