@@ -34,7 +34,7 @@ export function FallbackStory({ progress, reducedMotion }: { progress: RefObject
   });
 
   return (
-    <div className="absolute inset-0 overflow-hidden">
+    <div data-testid="fallback-story" className="absolute inset-0 overflow-hidden">
       {STORY_FRAMES.map((frame, k) => (
         // eslint-disable-next-line @next/next/no-img-element -- pre-rendered cinematic stills, cross-faded by hand
         <img

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type RefObject } from "react";
+import { Fragment, useRef, type RefObject } from "react";
 import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { useProgressFrame } from "@/hooks/use-progress-frame";
@@ -38,9 +38,11 @@ export function Hero({ progress }: { progress: RefObject<number> }) {
           className="max-w-[14ch] font-display text-[clamp(3.1rem,9.2vw,8.75rem)] font-[350] leading-[0.92] tracking-[-0.035em] text-snow [text-shadow:0_4px_60px_rgb(3_5_13/0.6)]"
         >
           {HEADLINE.map((word, i) => (
-            <span key={word + i} className="rise-in inline-block pr-[0.22em]" style={{ ["--delay" as string]: `${320 + i * 90}ms` }}>
-              {word}
-            </span>
+            <Fragment key={word + i}>
+              <span className="rise-in inline-block" style={{ ["--delay" as string]: `${320 + i * 90}ms` }}>
+                {word}
+              </span>{" "}
+            </Fragment>
           ))}
           <span className="rise-in inline-block italic" style={{ ["--delay" as string]: `${320 + HEADLINE.length * 90}ms` }}>
             <span className="text-gold-sheen pr-1">Magical.</span>

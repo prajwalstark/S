@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { requireAdmin } from "@/server/auth";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: { default: "Control Center", template: "%s · Control Center" },
   robots: { index: false, follow: false, nocache: true },

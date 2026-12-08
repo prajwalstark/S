@@ -6,18 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/field";
 import { FormAlert } from "@/components/forms/form-alert";
-
-const TOKEN = /[A-Za-z0-9_-]{32,128}/;
-
-/** Accepts a full share/invite URL or a bare code and routes to the right page. */
-export function parseInviteInput(raw: string): string | null {
-  const value = raw.trim();
-  if (!value) return null;
-  const path = /\/(join|invite)\/([A-Za-z0-9_-]{32,128})/.exec(value);
-  if (path) return `/${path[1]}/${path[2]}`;
-  const bare = TOKEN.exec(value);
-  return bare && bare[0] === value ? `/join/${value}` : null;
-}
+import { parseInviteInput } from "@/lib/invite-link";
 
 export function JoinCodeForm() {
   const router = useRouter();

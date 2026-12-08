@@ -2,6 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { AppRole, Profile } from "@/lib/types";
@@ -18,6 +19,8 @@ export type SessionUser = {
  * profile and role read through RLS. Cached per request.
  */
 export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
+  // Always request-bound: anything that depends on who is asking must never be prerendered.
+  await connection();
   if (!isSupabaseConfigured()) return null;
   const supabase = await createSupabaseServerClient();
   const {
