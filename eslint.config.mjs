@@ -13,5 +13,10 @@ const config = [
       "react/no-unknown-property": "off",
     },
   },
+  {
+    // React Three Fiber mutates three.js objects inside the frame loop by design.
+    files: ["src/components/three/**/*.{ts,tsx}"],
+    rules: { "react-hooks/immutability": "off" },
+  },
 ];
 export default config;
